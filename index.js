@@ -1,5 +1,5 @@
 
-
+//Detection Button Pressed
 
 var buttonsEvent = document.querySelectorAll(".drum");
 for (let i = 0; i < buttonsEvent.length; i++) {
@@ -8,7 +8,30 @@ for (let i = 0; i < buttonsEvent.length; i++) {
 
     var buttonInnerHTML = this.innerHTML;
 
-    switch (buttonInnerHTML) {
+    makeSound(buttonInnerHTML);
+
+    buttonAnimation(buttonInnerHTML);
+
+
+   })
+}
+
+
+// Detecting Key Pressed
+
+document.addEventListener("keydown", function(event){
+    
+    makeSound(event.key);
+
+    buttonAnimation(event.key);
+
+    
+})
+
+function makeSound(key) {
+
+
+    switch (key) {
         case "w":
             var crash = new Audio("sounds/crash.mp3");
             crash.play();
@@ -47,9 +70,26 @@ for (let i = 0; i < buttonsEvent.length; i++) {
         default: console.log(buttonInnerHTML);
     }
 
-
-   })
 }
+
+//Button Animation
+
+function buttonAnimation (currentKey) {
+
+    var activeButton = document.querySelector("." + currentKey);
+
+    activeButton.classList.add('pressed');
+
+    setTimeout(function() {
+        activeButton.classList.remove('pressed');
+    },100);
+
+
+}
+
+
+
+
 
 
 
